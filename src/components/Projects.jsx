@@ -236,11 +236,14 @@ export default function Projects({ selectedProject, onSelectProject, onCloseProj
 
               <div className="project-card-foot">
                 <ul className="tag-list" aria-label={`${project.title} stack`}>
-                  {project.stack.map((tech) => (
+                  {project.stack.slice(0, 6).map((tech) => (
                     <li key={tech} className="tag-chip">
                       {tech}
                     </li>
                   ))}
+                  {project.stack.length > 6 && (
+                    <li className="tag-chip muted-chip">+{project.stack.length - 6}</li>
+                  )}
                 </ul>
 
                 <div className="project-actions">

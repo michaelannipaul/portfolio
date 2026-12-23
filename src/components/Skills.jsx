@@ -20,12 +20,19 @@ export default function Skills({ paused = false }) {
   })
   const [lockedRing, setLockedRing] = useState('Cloud & Tools')
 
-  // Real project cross-reference for the selected skill
+  // Exact real project cross-reference for the selected skill
   const usedInProjects = useMemo(() => {
     const key = activeSkill.name.toLowerCase().replace(' (neon)', '')
     return projects.filter((p) => {
-      const hay = `${p.stack.join(' ')} ${p.summary} ${p.approach}`.toLowerCase()
-      return hay.includes(key) || (key === 'css' && hay.includes('tailwind'))
+      const stackLower = p.stack.map((s) => s.toLowerCase())
+      if (stackLower.includes(key)) return true
+      if (key === 'vercel' && p.liveUrl && p.liveUrl.toLowerCase().includes('vercel.app')) return true
+      if ((key === 'git' || key === 'github') && p.repoUrl && p.repoUrl.includes('github.com/michaelannipaul/')) return true
+      if (key === 'css' && stackLower.includes('tailwind css')) return true
+      if (key === 'rest apis' && stackLower.some((s) => s.includes('rest'))) return true
+      const hay = `${p.summary} ${p.approach}`.toLowerCase()
+      if (key === 'c') return /\bc\b/.test(hay) && stackLower.includes('c')
+      return hay.includes(key)
     })
   }, [activeSkill.name])
 
