@@ -11,7 +11,13 @@ export const profile = {
   degree: 'B.Tech in Computer Science & Engineering',
   college: 'Techno Main Salt Lake, Kolkata',
   year: '2nd Year',
-  roles: ['ML Enthusiast', 'Full-Stack Builder', 'CS Undergrad'],
+  roles: [
+    'ML Enthusiast',
+    'Problem Solver',
+    'Full-Stack Builder',
+    'Python & FastAPI Dev',
+    'CS Undergrad',
+  ],
   intro:
     '2nd-year B.Tech (CSE) student at Techno Main Salt Lake building ML-driven and full-stack software with Python, C, React, and FastAPI—turning real-world problems into working products.',
   email: 'aniruddhap626@gmail.com',

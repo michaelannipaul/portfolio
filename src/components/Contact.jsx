@@ -56,11 +56,13 @@ export default function Contact() {
       const body = encodeURIComponent(
         `Hi Aniruddha,\n\n${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`,
       )
+      const mailtoUrl = `mailto:${profile.email}?subject=${subject}&body=${body}`
       setStatus({
         state: 'fallback',
-        message: 'Form endpoint is not configured yet. Opening your email client with this draft.',
-        mailto: `mailto:${profile.email}?subject=${subject}&body=${body}`,
+        message: 'Opening your email app with this message draft.',
+        mailto: mailtoUrl,
       })
+      window.location.href = mailtoUrl
       return
     }
 
@@ -109,11 +111,19 @@ export default function Contact() {
               <IconMail width={13} height={13} />
               <span>Direct email</span>
             </span>
-            <p className="email-address">{profile.email}</p>
-            <button type="button" className="btn btn-primary btn-sm" onClick={copyEmail}>
-              {copied ? <IconCheck width={14} height={14} /> : <IconCopy width={14} height={14} />}
-              <span>{copied ? 'Copied!' : 'Copy Email'}</span>
-            </button>
+            <a className="email-address inline-link" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <div className="project-actions">
+              <button type="button" className="btn btn-primary btn-sm" onClick={copyEmail}>
+                {copied ? <IconCheck width={14} height={14} /> : <IconCopy width={14} height={14} />}
+                <span>{copied ? 'Copied!' : 'Copy Email'}</span>
+              </button>
+              <a className="btn btn-secondary btn-sm" href={`mailto:${profile.email}`}>
+                <IconMail width={14} height={14} />
+                <span>Send Email</span>
+              </a>
+            </div>
           </div>
 
           <div className="contact-links">

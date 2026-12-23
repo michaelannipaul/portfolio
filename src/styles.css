@@ -499,12 +499,7 @@ kbd {
   height: 1.1em;
   background: var(--accent);
   margin-left: 3px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .caret {
-    animation: blink 1.1s steps(1) infinite;
-  }
+  animation: blink 1s steps(1) infinite;
 }
 
 @keyframes blink {

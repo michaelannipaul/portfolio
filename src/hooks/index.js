@@ -4,13 +4,13 @@ export const reducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function useTypewriter(words, paused = false) {
-  const [state, setState] = useState({ word: 0, length: words[0].length, deleting: true })
+  const [state, setState] = useState({ word: 0, length: 0, deleting: false })
   useEffect(() => {
-    if (reducedMotion() || paused) return
+    if (paused) return
     const { word, length, deleting } = state
     const current = words[word]
     const full = length === current.length
-    const delay = !deleting && full ? 2100 : deleting ? 36 : 68
+    const delay = !deleting && full ? 1600 : deleting && length === 0 ? 320 : deleting ? 42 : 78
     const id = setTimeout(() => {
       if (!deleting && full) setState({ word, length, deleting: true })
       else if (deleting && length === 0) {
@@ -22,7 +22,6 @@ export function useTypewriter(words, paused = false) {
     return () => clearTimeout(id)
   }, [state, words, paused])
 
-  if (reducedMotion()) return words[0]
   return words[state.word].slice(0, state.length)
 }
 
